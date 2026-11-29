@@ -6,7 +6,7 @@
 
 **Strategic Partnerships, Social Innovation & International Development**
 
-[**Explore The Impact Connector**](https://saddamsayyaleh.wordpress.com/) · [**Professional experience**](https://saddamsayyaleh.wordpress.com/experience/) · [**Connect on LinkedIn**](https://www.linkedin.com/in/saddamsayyaleh/)
+[**Official website**](https://saddamsayyaleh.pages.dev/) · [**The Impact Connector**](https://saddamsayyaleh.pages.dev/insights/) · [**AI Workflow Lab**](https://saddamsayyaleh.pages.dev/ai-workflow-lab/) · [**العربية**](https://saddamsayyaleh.pages.dev/ar/)
 
 </div>
 
@@ -14,7 +14,19 @@
 
 ## About me
 
-I’m **Saddam Sayyaleh (صدام سيالة)**, an international development and social innovation professional working across organisational growth, strategic partnerships, programme development and institutional engagement.
+I'm Saddam Sayyaleh, a social entrepreneur and catalyst working across strategic partnerships, social innovation and international development.
+
+Today, I advise UN agencies, development organisations, and social-impact startups on strategic partnerships, organisational readiness, and applied AI—while publishing The Impact Connector and its AI Lab.
+
+<div dir="rtl" lang="ar">
+
+أنا صدام سياله، ريادي اجتماعي ومحفّز للتغيير، أعمل في مجالات الشراكات الاستراتيجية والابتكار الاجتماعي والتنمية الدولية.
+
+أقدّم اليوم الاستشارات لوكالات الأمم المتحدة ومؤسسات التنمية والشركات الناشئة ذات الأثر الاجتماعي حول الشراكات الاستراتيجية، والجاهزية المؤسسية، وتطبيقات الذكاء الاصطناعي—إلى جانب نشر The Impact Connector ومختبر الذكاء الاصطناعي التابع لها (AI Lab).
+
+[أثر مشترك](https://saddamsayyaleh.pages.dev/ar/insights/) · [مختبر الذكاء الاصطناعي](https://saddamsayyaleh.pages.dev/ar/ai-workflow-lab/)
+
+</div>
 
 I founded **I Learn** in Jordan in 2012 and subsequently helped establish its formal operating organisation, **NasJo for Training**, in 2018. My later experience includes regional development and partnership leadership at **Anera**, institutional engagement, and independently commissioned research and advisory assignments.
 
@@ -32,7 +44,7 @@ A bilingual technical demonstration combining an organisational AI readiness sel
 
 The model follows **Assess → Evaluate → Prioritise → Plan**. It helps visitors examine reporting bottlenecks, compare process and AI interventions, consider governance safeguards and explore implementation choices.
 
-**[▶ Launch the interactive lab](https://saddamsayyaleh.github.io/saddamsayyaleh/)** · **[Visit the WordPress introduction](https://saddamsayyaleh.wordpress.com/ai-workflow-lab/)**
+**[▶ Launch the interactive lab](https://saddamsayyaleh.github.io/saddamsayyaleh/)** · **[Visit the official AI Workflow Lab](https://saddamsayyaleh.pages.dev/ai-workflow-lab/)**
 
 | Explore the model | Technical resources |
 | --- | --- |
@@ -53,9 +65,10 @@ The model follows **Assess → Evaluate → Prioritise → Plan**. It helps visi
 
 ## Connect
 
-- **Website:** [The Impact Connector](https://saddamsayyaleh.wordpress.com/)
+- **Website:** [Saddam Sayyaleh](https://saddamsayyaleh.pages.dev/)
+- **Publication:** [The Impact Connector](https://saddamsayyaleh.pages.dev/insights/)
 - **LinkedIn:** [Saddam Sayyaleh](https://www.linkedin.com/in/saddamsayyaleh/)
-- **Expertise and advisory focus:** [Areas of expertise](https://saddamsayyaleh.wordpress.com/expertise/)
-- **AI Workflow Lab:** [Try the assessment](https://saddamsayyaleh.github.io/saddamsayyaleh/)
+- **Expertise and advisory focus:** [Areas of expertise](https://saddamsayyaleh.pages.dev/expertise/)
+- **AI Workflow Lab:** [Try the assessment](https://saddamsayyaleh.pages.dev/ai-workflow-lab/)
 
 *Good things happen when people connect.*
