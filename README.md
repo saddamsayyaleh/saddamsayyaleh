@@ -2,11 +2,11 @@
 
 ![The Impact Connector — Saddam Sayyaleh](assets/the-impact-connector-banner.svg)
 
-### Build. Connect. Grow.
+### Social Entrepreneur & Catalyst
 
 **Strategic Partnerships, Social Innovation & International Development**
 
-[**Official website**](https://saddamsayyaleh.pages.dev/) · [**The Impact Connector**](https://saddamsayyaleh.pages.dev/insights/) · [**AI Workflow Lab**](https://saddamsayyaleh.pages.dev/ai-workflow-lab/) · [**العربية**](https://saddamsayyaleh.pages.dev/ar/)
+[**Official website**](https://saddamsayyaleh.pages.dev/) · [**The Impact Connector**](https://saddamsayyaleh.pages.dev/insights/) · [**The Impact Connector AI Lab**](https://saddamsayyaleh.pages.dev/ai-workflow-lab/) · [**العربية**](https://saddamsayyaleh.pages.dev/ar/)
 
 </div>
 
