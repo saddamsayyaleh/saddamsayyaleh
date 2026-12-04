@@ -48,6 +48,7 @@ const dictionary={
   readGateConditional:'Core prerequisites are self-reported as evidenced. A formal tool, privacy and risk review is still needed before live deployment.',
   readUnknown:'“Not sure” answers are treated as unverified for planning, not proof that a capability is absent.',
   readAreasTitle:'Priority capability gaps',readNoGaps:'All statements were self-reported as evidenced. Verify controls independently and set a scoped pilot before deployment.',
+  roadmapTitle:'A practical sequence from here',roadmapBlocked:'First, close the governance gaps above. Until then, keep all AI testing synthetic.',roadmapOpen:'First, arrange an independent review of privacy, security, safeguarding and the proposed tool before any live test.',roadmapMeasure:'Agree a small workflow, baseline, success and stop criteria, reviewer, and review date before a controlled test.',supportTitle:'Support to request',supportAsks:['Leadership: assign an accountable owner and protect staff time for process mapping, review and learning.','Donors or partners: fund the preparation work, staff capacity and accessible tools; avoid making AI adoption a condition of support.','Technical or data protection adviser: review tool terms, information permissions, security and a safe test design.'],
   readCriteria:'Assessment areas',readNeed:'Recommended next action',readBand:{documented:'Evidenced',developing:'Developing',foundation:'Needs evidence'},
   dim:{
     process:['Processes and baselines','Can the team see where work happens and measure it?','Map the workflow and record current time, rework and quality issues.'],
@@ -120,6 +121,7 @@ const dictionary={
   readGateConditional:'المتطلبات الأساسية موثّقة بحسب إجاباتك، لكن يجب إجراء مراجعة فعلية للأداة والخصوصية والمخاطر قبل أي تشغيل حقيقي.',
   readUnknown:'نعتبر إجابة «غير متأكد» دليلاً غير متحقق منه لأغراض التخطيط، وليس دليلاً على غياب القدرة.',
   readAreasTitle:'الفجوات التي تستحق المعالجة',readNoGaps:'أشرت إلى توثيق جميع البنود. لا يزال من الضروري التحقق المستقل من الضوابط وتحديد تجربة محدودة قبل التطبيق.',
+  roadmapTitle:'خطوات عملية تالية',roadmapBlocked:'ابدأ باستكمال متطلبات الحوكمة المذكورة أعلاه. وحتى ذلك الحين، استخدم بيانات تجريبية فقط.',roadmapOpen:'ابدأ بمراجعة مستقلة للخصوصية والأمن والحماية والأداة المقترحة قبل أي اختبار ببيانات تشغيلية.',roadmapMeasure:'قبل الاختبار المحدود، اتفقوا على سير عمل واضح وخط أساس ومعايير للنجاح والتوقف ومراجع وموعد للمراجعة.',supportTitle:'الدعم الذي يمكن طلبه',supportAsks:['القيادة: تكليف مسؤول واضح وتخصيص وقت الموظفين لتوثيق العمل والمراجعة والتعلم.','المانحون والشركاء: دعم أعمال التهيئة وبناء قدرات الفريق والأدوات المناسبة، دون جعل تبنّي الذكاء الاصطناعي شرطاً للدعم.','المستشار الفني أو مسؤول حماية البيانات: مراجعة شروط الأداة وصلاحيات المعلومات والأمن وتصميم اختبار آمن.'],
   readCriteria:'محاور التقييم',readNeed:'الخطوة المقترحة',readBand:{documented:'موثّق',developing:'قيد التطوير',foundation:'يحتاج أدلة'},
   dim:{
     process:['العمليات وخط الأساس','هل نفهم خطوات العمل ونستطيع قياسها؟','وثّق العملية وقِس الوقت وإعادة العمل ومشكلات الجودة.'],
@@ -208,13 +210,18 @@ function drawAssessmentReport(){
  if(r.unknownCount>0)html+=`<p class="small-note">${a.readUnknown}</p>`;
  html+=`<h3 style="margin-top:20px">${a.readAreasTitle}</h3>`;
  html+=r.areas.length?`<ul>${r.areas.map(k=>`<li><b>${htmlSafe(a.dim[k][0])}:</b> ${htmlSafe(a.dim[k][2])}</li>`).join('')}</ul>`:`<p>${a.readNoGaps}</p>`;
+ const roadmap=[gate?a.roadmapBlocked:a.roadmapOpen,...r.areas.map(id=>a.dim[id][2]),a.roadmapMeasure];
+ html+=`<h3 style="margin-top:20px">${a.roadmapTitle}</h3><ol>${roadmap.map(step=>`<li>${htmlSafe(step)}</li>`).join('')}</ol>`;
+ html+=`<h3 style="margin-top:20px">${a.supportTitle}</h3><ul>${a.supportAsks.map(item=>`<li>${htmlSafe(item)}</li>`).join('')}</ul>`;
  html+=`<p class="small-note">${a.reviewOnly}</p><div class="report-actions"><button class="btn primary" type="button" id="downloadAssessment">${a.downloadAssessment}</button><button class="btn muted" type="button" id="printAssessment">${a.printAssessment}</button></div>`;
  $('assessmentResult').innerHTML=html;$('assessmentResult').classList.remove('hidden');
  $('printAssessment').addEventListener('click',()=>window.print());
  $('downloadAssessment').addEventListener('click',()=>download('ai-readiness-self-assessment.json',{
   model_version:'0.1',language:state.lang,created_at:new Date().toISOString(),is_self_assessment:true,is_certification:false,
   answers:state.assessment,scores:r,important_note:a.readResultCaution,critical_controls:r.missingGates.map(k=>a.gateDescriptions[k]),
-  suggested_actions:r.areas.map(id=>({dimension:a.dim[id][0],action:a.dim[id][2]}))}));
+  suggested_actions:r.areas.map(id=>({dimension:a.dim[id][0],action:a.dim[id][2]})),
+  roadmap:{status:gate?'resolve_governance_before_live_data':'independent_review_before_controlled_test',actions:roadmap},
+  enabling_support:a.supportAsks}));
 }
 function drawMethod(){const a=tr();$('methodContent').innerHTML=`<div class="method-grid">${a.methodCards.map(([name,html])=>`<div class="method-tile"><h3>${name}</h3><p>${html}</p></div>`).join('')}<div class="method-tile"><h3>${a.methodLinks[0]}</h3><p><a href="docs/methodology.md" target="_blank" rel="noopener">${a.methodLinks[0]} ↗</a></p><p><a href="docs/assessment_specification.md" target="_blank" rel="noopener">${a.methodLinks[1]} ↗</a></p><p><a href="data/reporting_worklog.csv" target="_blank" rel="noopener">${a.methodLinks[2]} ↗</a></p></div><div class="method-tile"><h3>${a.methodLinks[3]}</h3><p>${a.copyNotNeeded}</p><p>model.js · data/*.csv · docs/*.md · tests/model.test.cjs</p></div></div>`;}
 function download(filename,obj){const json=JSON.stringify(obj,null,2),blob=new Blob([json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
