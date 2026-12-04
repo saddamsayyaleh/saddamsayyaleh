@@ -12,7 +12,7 @@ test('assessment planner exposes labelled workflow, intervention and unscored co
   for (const id of ['workflowSelect', 'interventionSelect', 'capacitySelect']) {
     assert.match(html, new RegExp('id="' + id + '"'));
     assert.match(html, new RegExp('for="' + id + '"'));
-    assert.match(appScript, new RegExp("$('#" + id + "')"));
+    assert.match(appScript, new RegExp("\\$\\('" + id + "'\\)"));
   }
   assert.match(appScript, /capacityGuidance/);
   assert.match(appScript, /Limited resources do not mean limited organisational competence/);
