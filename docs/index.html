@@ -586,7 +586,7 @@ $('heroAssessment').addEventListener('click',()=>switchTab('assessment'));
 $('heroCase').addEventListener('click',()=>switchTab('case'));
 $('caseNext').addEventListener('click',caseNext);$('caseBack').addEventListener('click',caseBack);
 $('assessmentCalculate').addEventListener('click',calculateAssessment);
-$('assessmentReset').addEventListener('click',()=>{state.assessment={};state.assessmentShown=false;$('assessmentResult').classList.add('hidden');drawAssessment();});
+$('assessmentReset').addEventListener('click',()=>{state.assessment={};state.assessmentShown=false;state.workflow='';state.intervention='';$('assessmentResult').classList.add('hidden');drawAssessment();});
 langChange('en');switchTab('case',false);
 })();
 
