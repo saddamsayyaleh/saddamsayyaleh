@@ -144,3 +144,16 @@ body:lang(ar) h1,body:lang(ar) h2,body:lang(ar) h3 { letter-spacing:normal; }
 .brand-mark {background:#101D29;color:#C9F46B;border-radius:9px}.brand-mark span{color:#C9F46B}
 .hero-main{background:#101D29;color:#F5F1E8}.hero-main .eyebrow,.hero-main .authorship{color:#C9F46B}.hero-main h1{color:#fff}.hero-main .hero-lead,.hero-main .hero-meta{color:#DCE7E8}
 .btn.primary,.hero-main .btn.primary{background:#C9F46B;color:#101D29;border-color:#C9F46B}.btn.primary:hover{background:#B8E35A;border-color:#B8E35A}.hero-main .btn.muted{color:#F5F1E8;border-color:#8FA5AA;background:transparent}.hero-art{background:#14797F}.authorship{margin:14px 0 0;font-size:12px;line-height:1.6}
+
+/* Clean bilingual print view for sharing assessment results. */
+@media print {
+ @page { size: A4; margin: 16mm; }
+ body * { visibility: hidden !important; }
+ #assessmentResult, #assessmentResult * { visibility: visible !important; }
+ #assessmentResult { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #101D29 !important; background: #fff !important; }
+ #assessmentResult .report-actions { display: none !important; }
+ #assessmentResult .result-dimension, #assessmentResult .alert, #assessmentResult .good-note { break-inside: avoid; }
+ #assessmentResult .track { border: 1px solid #aebcba; }
+ #assessmentResult .fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+ a { color: inherit !important; text-decoration: none !important; }
+}
