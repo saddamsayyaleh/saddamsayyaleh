@@ -42,7 +42,7 @@ const dictionary={
   scoreDiag:'The selected diagnosis does not address the largest measured workload components. Revisit the upstream reporting process.',
   scoreAssumptions:'Illustrative calculations only. They exclude transition effort, AI fees, training costs and any newly observed errors. No savings are verified.',
   scoreCaseOutcome:'Planning recommendation',scoreScale:'Pilot is a test, not permission for unattended or live deployment.',
-  downloadCase:'Download case report (.json)',downloadAssessment:'Download assessment (.json)',
+  downloadCase:'Download case report (.json)',downloadAssessment:'Download assessment (.json)',printAssessment:'Print or save report as PDF',
   readResultTitle:'Your organisational readiness profile',readResultCaution:'This is a self-assessment, not an audit or certification.',
   readGateTitle:'Operational AI use: decision gate',readGateBlocked:'Do not proceed with live operational AI inputs. Use synthetic examples while resolving the requirements below.',
   readGateConditional:'Core prerequisites are self-reported as evidenced. A formal tool, privacy and risk review is still needed before live deployment.',
@@ -114,7 +114,7 @@ const dictionary={
   scoreDiag:'التشخيص المختار لا يعالج الأنشطة الأكثر استهلاكاً للوقت في البيانات. راجع مراحل جمع المعلومات وتوحيدها.',
   scoreAssumptions:'هذه حسابات توضيحية وليست نتائج مثبتة. لا تشمل كلفة التحول أو رسوم الأدوات أو التدريب أو أخطاء إضافية قد تظهر. لم يتم التحقق من أي وفورات.',
   scoreCaseOutcome:'الخطوة المقترحة',scoreScale:'التجربة ليست إذناً بالتشغيل الآلي أو معالجة بيانات حقيقية.',
-  downloadCase:'نزّل تقرير الحالة (.json)',downloadAssessment:'نزّل تقرير التقييم (.json)',
+  downloadCase:'نزّل تقرير الحالة (.json)',downloadAssessment:'نزّل تقرير التقييم (.json)',printAssessment:'اطبع التقرير أو احفظه بصيغة PDF',
   readResultTitle:'ملف جاهزية مؤسستك',readResultCaution:'هذا تقييم ذاتي وليس تدقيقاً مستقلاً أو شهادة اعتماد.',
   readGateTitle:'شرط الانتقال للاستخدام الفعلي',readGateBlocked:'لا تنتقل إلى إدخال بيانات تشغيلية حقيقية في أدوات الذكاء الاصطناعي. استخدم بيانات تجريبية إلى أن تُستكمل المتطلبات التالية.',
   readGateConditional:'المتطلبات الأساسية موثّقة بحسب إجاباتك، لكن يجب إجراء مراجعة فعلية للأداة والخصوصية والمخاطر قبل أي تشغيل حقيقي.',
@@ -208,8 +208,9 @@ function drawAssessmentReport(){
  if(r.unknownCount>0)html+=`<p class="small-note">${a.readUnknown}</p>`;
  html+=`<h3 style="margin-top:20px">${a.readAreasTitle}</h3>`;
  html+=r.areas.length?`<ul>${r.areas.map(k=>`<li><b>${htmlSafe(a.dim[k][0])}:</b> ${htmlSafe(a.dim[k][2])}</li>`).join('')}</ul>`:`<p>${a.readNoGaps}</p>`;
- html+=`<p class="small-note">${a.reviewOnly}</p><div class="report-actions"><button class="btn primary" type="button" id="downloadAssessment">${a.downloadAssessment}</button></div>`;
+ html+=`<p class="small-note">${a.reviewOnly}</p><div class="report-actions"><button class="btn primary" type="button" id="downloadAssessment">${a.downloadAssessment}</button><button class="btn muted" type="button" id="printAssessment">${a.printAssessment}</button></div>`;
  $('assessmentResult').innerHTML=html;$('assessmentResult').classList.remove('hidden');
+ $('printAssessment').addEventListener('click',()=>window.print());
  $('downloadAssessment').addEventListener('click',()=>download('ai-readiness-self-assessment.json',{
   model_version:'0.1',language:state.lang,created_at:new Date().toISOString(),is_self_assessment:true,is_certification:false,
   answers:state.assessment,scores:r,important_note:a.readResultCaution,critical_controls:r.missingGates.map(k=>a.gateDescriptions[k]),
