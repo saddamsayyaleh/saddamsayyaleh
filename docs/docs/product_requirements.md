@@ -54,7 +54,7 @@ Help a team identify a workflow worth improving, compare practical non-AI and AI
 - Test mobile layout, keyboard-only use, screen-reader names and focus order, Arabic RTL display, contrast, browser compatibility and print pagination.
 - Ask humanitarian practitioners, small organisations, Arabic editors and data-protection/safeguarding specialists to review the language and decision rules.
 - Confirm privacy behavior and every external link in the release build.
-- Resolve the separate Living Continuity Record update through the authorised Personal 2 connection.
+- Continuity update: reconcile the supplied target with the personal product record before writing. No Drive document was changed during this development pass.
 - Obtain founder review of the preview before any production deployment.
 
 Do not label this release independently validated, field-proven or certified. Production deployment and merging into `main` remain separate approval steps.
