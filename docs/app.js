@@ -3,7 +3,7 @@
 'use strict';
 const model = window.LabModel;
 if (!model) { document.body.insertAdjacentHTML('afterbegin','<p>Could not load local scoring model.</p>'); return; }
-const state={lang:'en',tab:'case',caseStep:0,caseAnswers:{},caseReport:false,assessment:{},assessmentShown:false};
+const state={lang:'en',tab:'case',caseStep:0,caseAnswers:{},caseReport:false,assessment:{},assessmentShown:false,workflow:'',intervention:''};
 const dictionary={
  en:{
   brandSub:'By Saddam Sayyaleh · Applied tools & methods',heroEyebrow:'THE IMPACT CONNECTOR / APPLIED AI WORKFLOW LAB',heroTitle:'AI adoption begins with understanding the work.',
@@ -23,8 +23,8 @@ const dictionary={
   readIntro:'Answer 12 evidence-focused questions across six areas. Choose the current state of your organisation, not its intended future state. An uncertain answer remains uncertain in the report.',
   readLabel:'PRIVATE / IN BROWSER',readNote:'Do not enter names, case notes, financial records or confidential information. Your selections stay in this browser session unless you download a report.',
   scale:['0 · Not in place','1 · Partly in place','2 · In place + evidenced','? · Not sure'],
-  assessmentProgress:n=>`${n} of 12 answered`,assessmentCalculate:'View my assessment',assessmentReset:'Clear answers',assessmentMissing:'Please answer every question, including “Not sure” where appropriate.',
-  methodEyebrow:'OPEN TECHNICAL MODEL',methodTitle:'Understand the method behind the recommendation.',
+  assessmentProgress:n=>`${n} of 12 answered`,assessmentCalculate:'View my assessment',assessmentReset:'Clear answers',assessmentMissing:'Please answer every question, including “Not sure” where appropriate.',workflowTitle:'Choose one workflow and the type of help you want to consider.',workflowLabel:'Workflow to examine',interventionLabel:'Possible first intervention',workflowOptions:[['reporting','Programme or donor reporting'],['translation','Translation and localisation'],['feedback','Community feedback and response'],['knowledge','Knowledge management'],['proposals','Proposal or administrative work']],interventionOptions:[['process','Redesign the process'],['template','Improve templates and standards'],['digital','Use an existing digital tool'],['ai','Test a controlled AI-assisted step'],['skills','Build staff skills and review capacity'],['none','Defer technology and gather more evidence']],workflowMissing:'Choose a workflow and a possible intervention before generating the plan.',workflowRecTitle:'Workflow decision',workflowRecommendations:{process:'Map the steps, hand-offs and rework. Remove avoidable duplication and establish a baseline before selecting technology.',template:'Agree the required fields, indicator definitions, languages and review responsibilities. Test the template with staff who complete it.',digital:'Check whether an existing, accessible tool can address the bottleneck. Review access controls, maintenance and compatibility before adoption.',ai:'Only consider a bounded, human-reviewed test with approved inputs. If a governance gate is open, restrict testing to synthetic data.',skills:'Provide practical staff learning, protected practice time and a named reviewer who can verify sources and outputs.',none:'Document the problem and evidence gaps first. A decision to defer AI or technology is a valid outcome.'},
+  evidenceMap:'Evidence-to-feature map',productBrief:'Product requirements and checks',methodEyebrow:'OPEN TECHNICAL MODEL',methodTitle:'Understand the method behind the recommendation.',
   methodIntro:'A transparent, deliberately bounded decision model. Reproduce calculations, review the synthetic inputs and examine the safeguards before adapting this approach.',
   methodLabel:'PROTOTYPE v0.1',footerTag:'Strategic Partnerships, Social Innovation & International Development',footerDraft:'Methodology demonstration · not a completed client engagement',
   activity:['Collect and chase updates','Consolidate data and files','Resolve inconsistencies','Prepare bilingual narratives','Verify sources and content','Final revisions and approval'],
@@ -42,12 +42,13 @@ const dictionary={
   scoreDiag:'The selected diagnosis does not address the largest measured workload components. Revisit the upstream reporting process.',
   scoreAssumptions:'Illustrative calculations only. They exclude transition effort, AI fees, training costs and any newly observed errors. No savings are verified.',
   scoreCaseOutcome:'Planning recommendation',scoreScale:'Pilot is a test, not permission for unattended or live deployment.',
-  downloadCase:'Download case report (.json)',downloadAssessment:'Download assessment (.json)',
+  downloadCase:'Download case report (.json)',downloadAssessment:'Download assessment (.json)',printAssessment:'Print or save report as PDF',
   readResultTitle:'Your organisational readiness profile',readResultCaution:'This is a self-assessment, not an audit or certification.',
   readGateTitle:'Operational AI use: decision gate',readGateBlocked:'Do not proceed with live operational AI inputs. Use synthetic examples while resolving the requirements below.',
   readGateConditional:'Core prerequisites are self-reported as evidenced. A formal tool, privacy and risk review is still needed before live deployment.',
   readUnknown:'“Not sure” answers are treated as unverified for planning, not proof that a capability is absent.',
   readAreasTitle:'Priority capability gaps',readNoGaps:'All statements were self-reported as evidenced. Verify controls independently and set a scoped pilot before deployment.',
+  roadmapTitle:'A practical sequence from here',roadmapBlocked:'First, close the governance gaps above. Until then, keep all AI testing synthetic.',roadmapOpen:'First, arrange an independent review of privacy, security, safeguarding and the proposed tool before any live test.',roadmapMeasure:'Agree a small workflow, baseline, success and stop criteria, reviewer, and review date before a controlled test.',supportTitle:'Support to request',supportAsks:['Leadership: assign an accountable owner and protect staff time for process mapping, review and learning.','Donors or partners: fund the preparation work, staff capacity and accessible tools; avoid making AI adoption a condition of support.','Technical or data protection adviser: review tool terms, information permissions, security and a safe test design.'],
   readCriteria:'Assessment areas',readNeed:'Recommended next action',readBand:{documented:'Evidenced',developing:'Developing',foundation:'Needs evidence'},
   dim:{
     process:['Processes and baselines','Can the team see where work happens and measure it?','Map the workflow and record current time, rework and quality issues.'],
@@ -95,8 +96,8 @@ const dictionary={
   readIntro:'أجب عن ١٢ سؤالاً تستند إلى الأدلة، موزعة على ستة محاور. اختر الوضع القائم فعلاً، لا ما تنوي المؤسسة تحقيقه لاحقاً. وسنُبقي الإجابات غير المؤكدة واضحة في التقرير.',
   readLabel:'خاص / داخل المتصفح',readNote:'لا تُدخل أسماء أشخاص أو تفاصيل حالات أو بيانات مالية أو معلومات سرية. تبقى اختياراتك في جلسة المتصفح ما لم تقم بتنزيل التقرير.',
   scale:['٠ · غير متوفر','١ · متوفر جزئياً','٢ · متوفر وموثّق','؟ · غير متأكد'],
-  assessmentProgress:n=>`تمت الإجابة عن ${n} من ١٢`,assessmentCalculate:'اعرض نتيجة التقييم',assessmentReset:'امسح الإجابات',assessmentMissing:'يرجى الإجابة عن جميع الأسئلة، ويمكن اختيار «غير متأكد» عند الحاجة.',
-  methodEyebrow:'النموذج الفني المفتوح',methodTitle:'افهم المنهجية التي تقف وراء التوصيات.',
+  assessmentProgress:n=>`تمت الإجابة عن ${n} من ١٢`,assessmentCalculate:'اعرض نتيجة التقييم',assessmentReset:'امسح الإجابات',assessmentMissing:'يرجى الإجابة عن جميع الأسئلة، ويمكن اختيار «غير متأكد» عند الحاجة.',workflowTitle:'اختر سير عمل واحداً ونوع التدخل الذي تريد دراسته.',workflowLabel:'سير العمل المطلوب دراسته',interventionLabel:'التدخل الأول المحتمل',workflowOptions:[['reporting','تقارير البرامج والمانحين'],['translation','الترجمة والمواءمة المحلية'],['feedback','ملاحظات المجتمع والاستجابة لها'],['knowledge','إدارة المعرفة'],['proposals','إعداد المقترحات والأعمال الإدارية']],interventionOptions:[['process','إعادة تصميم طريقة العمل'],['template','تحسين القوالب والمعايير'],['digital','استخدام أداة رقمية قائمة'],['ai','اختبار خطوة مضبوطة بمساعدة الذكاء الاصطناعي'],['skills','بناء مهارات الموظفين وقدرتهم على المراجعة'],['none','تأجيل التقنية وجمع أدلة إضافية']],workflowMissing:'اختر سير عمل وتدخلاً محتملاً قبل إنشاء الخطة.',workflowRecTitle:'قرار سير العمل',workflowRecommendations:{process:'وثّق الخطوات ونقاط التسليم وإعادة العمل. أزل التكرار الممكن وقِس الوضع الحالي قبل اختيار التقنية.',template:'اتفقوا على الحقول المطلوبة وتعريفات المؤشرات واللغات ومسؤوليات المراجعة. اختبروا القالب مع الموظفين الذين يستخدمونه.',digital:'تحقق مما إذا كانت أداة قائمة ومناسبة للجميع تعالج المشكلة. راجع صلاحيات الوصول والصيانة والتوافق قبل اعتمادها.',ai:'لا تفكر إلا في اختبار محدود يخضع للمراجعة البشرية وبمدخلات معتمدة. إذا بقي شرط حوكمة مفتوحاً، فاستخدم بيانات تجريبية فقط.',skills:'وفّر تدريباً عملياً ووقتاً محمياً للتطبيق ومراجعاً محدداً يستطيع التحقق من المصادر والمخرجات.',none:'وثّق المشكلة والفجوات في الأدلة أولاً. ويظل تأجيل الذكاء الاصطناعي أو التقنية خياراً سليماً.'},
+  evidenceMap:'خريطة الأدلة والميزات',productBrief:'متطلبات المنتج والتحقق',methodEyebrow:'النموذج الفني المفتوح',methodTitle:'افهم المنهجية التي تقف وراء التوصيات.',
   methodIntro:'نموذج واضح ومحدود النطاق لاتخاذ القرار. يمكنك مراجعة حساباته وبياناته التجريبية وضوابطه قبل التفكير في استخدامه داخل مؤسستك.',
   methodLabel:'نسخة تجريبية ٠.١',footerTag:'الشراكات الاستراتيجية والابتكار الاجتماعي والتنمية الدولية',footerDraft:'نموذج منهجي توضيحي · ليس مشروعاً منفّذاً لعميل',
   activity:['جمع التحديثات ومتابعتها','دمج الملفات والبيانات','معالجة التباينات','إعداد النصوص بالعربية والإنجليزية','مراجعة المصادر والمحتوى','التعديلات النهائية وإجراءات الاعتماد'],
@@ -114,12 +115,13 @@ const dictionary={
   scoreDiag:'التشخيص المختار لا يعالج الأنشطة الأكثر استهلاكاً للوقت في البيانات. راجع مراحل جمع المعلومات وتوحيدها.',
   scoreAssumptions:'هذه حسابات توضيحية وليست نتائج مثبتة. لا تشمل كلفة التحول أو رسوم الأدوات أو التدريب أو أخطاء إضافية قد تظهر. لم يتم التحقق من أي وفورات.',
   scoreCaseOutcome:'الخطوة المقترحة',scoreScale:'التجربة ليست إذناً بالتشغيل الآلي أو معالجة بيانات حقيقية.',
-  downloadCase:'نزّل تقرير الحالة (.json)',downloadAssessment:'نزّل تقرير التقييم (.json)',
+  downloadCase:'نزّل تقرير الحالة (.json)',downloadAssessment:'نزّل تقرير التقييم (.json)',printAssessment:'اطبع التقرير أو احفظه بصيغة PDF',
   readResultTitle:'ملف جاهزية مؤسستك',readResultCaution:'هذا تقييم ذاتي وليس تدقيقاً مستقلاً أو شهادة اعتماد.',
   readGateTitle:'شرط الانتقال للاستخدام الفعلي',readGateBlocked:'لا تنتقل إلى إدخال بيانات تشغيلية حقيقية في أدوات الذكاء الاصطناعي. استخدم بيانات تجريبية إلى أن تُستكمل المتطلبات التالية.',
   readGateConditional:'المتطلبات الأساسية موثّقة بحسب إجاباتك، لكن يجب إجراء مراجعة فعلية للأداة والخصوصية والمخاطر قبل أي تشغيل حقيقي.',
   readUnknown:'نعتبر إجابة «غير متأكد» دليلاً غير متحقق منه لأغراض التخطيط، وليس دليلاً على غياب القدرة.',
   readAreasTitle:'الفجوات التي تستحق المعالجة',readNoGaps:'أشرت إلى توثيق جميع البنود. لا يزال من الضروري التحقق المستقل من الضوابط وتحديد تجربة محدودة قبل التطبيق.',
+  roadmapTitle:'خطوات عملية تالية',roadmapBlocked:'ابدأ باستكمال متطلبات الحوكمة المذكورة أعلاه. وحتى ذلك الحين، استخدم بيانات تجريبية فقط.',roadmapOpen:'ابدأ بمراجعة مستقلة للخصوصية والأمن والحماية والأداة المقترحة قبل أي اختبار ببيانات تشغيلية.',roadmapMeasure:'قبل الاختبار المحدود، اتفقوا على سير عمل واضح وخط أساس ومعايير للنجاح والتوقف ومراجع وموعد للمراجعة.',supportTitle:'الدعم الذي يمكن طلبه',supportAsks:['القيادة: تكليف مسؤول واضح وتخصيص وقت الموظفين لتوثيق العمل والمراجعة والتعلم.','المانحون والشركاء: دعم أعمال التهيئة وبناء قدرات الفريق والأدوات المناسبة، دون جعل تبنّي الذكاء الاصطناعي شرطاً للدعم.','المستشار الفني أو مسؤول حماية البيانات: مراجعة شروط الأداة وصلاحيات المعلومات والأمن وتصميم اختبار آمن.'],
   readCriteria:'محاور التقييم',readNeed:'الخطوة المقترحة',readBand:{documented:'موثّق',developing:'قيد التطوير',foundation:'يحتاج أدلة'},
   dim:{
     process:['العمليات وخط الأساس','هل نفهم خطوات العمل ونستطيع قياسها؟','وثّق العملية وقِس الوقت وإعادة العمل ومشكلات الجودة.'],
@@ -186,7 +188,11 @@ function drawCaseReport(){
  $('reviseCase').addEventListener('click',()=>{state.caseStep=0;state.caseReport=false;drawCase();});
 }
 function drawAssessment(){
- const a=tr();$('readScale').innerHTML=a.scale.map(s=>`<span>${htmlSafe(s)}</span>`).join('');
+ const a=tr();
+ $('workflowTitle').textContent=a.workflowTitle;$('workflowLabel').textContent=a.workflowLabel;$('interventionLabel').textContent=a.interventionLabel;
+ $('workflowSelect').innerHTML='<option value="">—</option>'+a.workflowOptions.map(([v,label])=>`<option value="${v}">${htmlSafe(label)}</option>`).join('');$('interventionSelect').innerHTML='<option value="">—</option>'+a.interventionOptions.map(([v,label])=>`<option value="${v}">${htmlSafe(label)}</option>`).join('');
+ $('workflowSelect').value=state.workflow;$('interventionSelect').value=state.intervention;$('workflowSelect').onchange=()=>{state.workflow=$('workflowSelect').value;state.assessmentShown=false;$('assessmentResult').classList.add('hidden');};$('interventionSelect').onchange=()=>{state.intervention=$('interventionSelect').value;state.assessmentShown=false;$('assessmentResult').classList.add('hidden');};
+ $('readScale').innerHTML=a.scale.map(s=>`<span>${htmlSafe(s)}</span>`).join('');
  $('assessmentQuestions').innerHTML=model.dimensions.map((dim,i)=>`<div class="dimension"><div class="dimension-head"><span class="dimension-num">0${i+1}</span><div><h3>${htmlSafe(a.dim[dim.id][0])}</h3><p class="dim-desc">${htmlSafe(a.dim[dim.id][1])}</p></div></div>${dim.questions.map(id=>`<div class="assess-question"><label class="q-title" id="label-${id}">${htmlSafe(a.questions[id])}</label><div role="radiogroup" class="choice-row" aria-labelledby="label-${id}">${model.answerOptions.map((v,j)=>`<label><input type="radio" name="${id}" value="${v}" ${state.assessment[id]===v?'checked':''}/>${htmlSafe(a.scale[j].split(' · ')[1])}</label>`).join('')}</div></div>`).join('')}</div>`).join('');
  $('assessmentQuestions').querySelectorAll('input[type="radio"]').forEach(el=>el.addEventListener('change',()=>{state.assessment[el.name]=el.value;state.assessmentShown=false;$('assessmentResult').classList.add('hidden');updateAssessmentProgress();}));
  updateAssessmentProgress();if(state.assessmentShown)drawAssessmentReport();
@@ -194,12 +200,14 @@ function drawAssessment(){
 function updateAssessmentProgress(){const n=Object.keys(state.assessment).length; $('assessmentProgress').textContent=tr().assessmentProgress(n);}
 function calculateAssessment(){
  const score=model.scoreAssessment(state.assessment);
+ if(!state.workflow||!state.intervention){$('assessmentResult').classList.remove('hidden');$('assessmentResult').innerHTML=`<div class="alert">${tr().workflowMissing}</div>`;return;}
  if(!score.allAnswered){$('assessmentResult').classList.remove('hidden');$('assessmentResult').innerHTML=`<div class="alert">${tr().assessmentMissing}</div>`;return;}
  state.assessmentShown=true;drawAssessmentReport();$('assessmentResult').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function drawAssessmentReport(){
  const a=tr(),r=model.scoreAssessment(state.assessment);if(!r.allAnswered)return;
  let gate=r.missingGates.length>0;
+ const workflowName=a.workflowOptions.find(([id])=>id===state.workflow)?.[1]||'',interventionName=a.interventionOptions.find(([id])=>id===state.intervention)?.[1]||'',workflowRecommendation=a.workflowRecommendations[state.intervention];
  let html=`<h3>${a.readResultTitle}</h3><p>${a.readResultCaution}</p><div class="result-grid">`;
  for(const s of r.scores){const title=a.dim[s.id][0];html+=`<div class="result-dimension"><h4>${htmlSafe(title)}</h4><div class="bar-meta"><span>${htmlSafe(a.readBand[s.band])}</span><span>${s.points}/4</span></div><div class="track"><span class="fill" style="width:${s.percent}%"></span></div><p>${htmlSafe(a.dim[s.id][2])}</p></div>`;}
  html+='</div><h3 style="margin-top:22px">'+a.readGateTitle+'</h3>';
@@ -208,14 +216,21 @@ function drawAssessmentReport(){
  if(r.unknownCount>0)html+=`<p class="small-note">${a.readUnknown}</p>`;
  html+=`<h3 style="margin-top:20px">${a.readAreasTitle}</h3>`;
  html+=r.areas.length?`<ul>${r.areas.map(k=>`<li><b>${htmlSafe(a.dim[k][0])}:</b> ${htmlSafe(a.dim[k][2])}</li>`).join('')}</ul>`:`<p>${a.readNoGaps}</p>`;
- html+=`<p class="small-note">${a.reviewOnly}</p><div class="report-actions"><button class="btn primary" type="button" id="downloadAssessment">${a.downloadAssessment}</button></div>`;
+ const roadmap=[gate?a.roadmapBlocked:a.roadmapOpen,...r.areas.map(id=>a.dim[id][2]),a.roadmapMeasure];
+ html+=`<h3 style="margin-top:20px">${a.workflowRecTitle}</h3><p><b>${htmlSafe(workflowName)} · ${htmlSafe(interventionName)}</b></p><p>${htmlSafe(workflowRecommendation)}</p>`;
+ html+=`<h3 style="margin-top:20px">${a.roadmapTitle}</h3><ol>${roadmap.map(step=>`<li>${htmlSafe(step)}</li>`).join('')}</ol>`;
+ html+=`<h3 style="margin-top:20px">${a.supportTitle}</h3><ul>${a.supportAsks.map(item=>`<li>${htmlSafe(item)}</li>`).join('')}</ul>`;
+ html+=`<p class="small-note">${a.reviewOnly}</p><div class="report-actions"><button class="btn primary" type="button" id="downloadAssessment">${a.downloadAssessment}</button><button class="btn muted" type="button" id="printAssessment">${a.printAssessment}</button></div>`;
  $('assessmentResult').innerHTML=html;$('assessmentResult').classList.remove('hidden');
+ $('printAssessment').addEventListener('click',()=>window.print());
  $('downloadAssessment').addEventListener('click',()=>download('ai-readiness-self-assessment.json',{
   model_version:'0.1',language:state.lang,created_at:new Date().toISOString(),is_self_assessment:true,is_certification:false,
-  answers:state.assessment,scores:r,important_note:a.readResultCaution,critical_controls:r.missingGates.map(k=>a.gateDescriptions[k]),
-  suggested_actions:r.areas.map(id=>({dimension:a.dim[id][0],action:a.dim[id][2]}))}));
+  answers:state.assessment,workflow:{id:state.workflow,name:workflowName,intervention:state.intervention,intervention_name:interventionName,recommendation:workflowRecommendation},scores:r,important_note:a.readResultCaution,critical_controls:r.missingGates.map(k=>a.gateDescriptions[k]),
+  suggested_actions:r.areas.map(id=>({dimension:a.dim[id][0],action:a.dim[id][2]})),
+  roadmap:{status:gate?'resolve_governance_before_live_data':'independent_review_before_controlled_test',actions:roadmap},
+  enabling_support:a.supportAsks}));
 }
-function drawMethod(){const a=tr();$('methodContent').innerHTML=`<div class="method-grid">${a.methodCards.map(([name,html])=>`<div class="method-tile"><h3>${name}</h3><p>${html}</p></div>`).join('')}<div class="method-tile"><h3>${a.methodLinks[0]}</h3><p><a href="docs/methodology.md" target="_blank" rel="noopener">${a.methodLinks[0]} ↗</a></p><p><a href="docs/assessment_specification.md" target="_blank" rel="noopener">${a.methodLinks[1]} ↗</a></p><p><a href="data/reporting_worklog.csv" target="_blank" rel="noopener">${a.methodLinks[2]} ↗</a></p></div><div class="method-tile"><h3>${a.methodLinks[3]}</h3><p>${a.copyNotNeeded}</p><p>model.js · data/*.csv · docs/*.md · tests/model.test.cjs</p></div></div>`;}
+function drawMethod(){const a=tr();$('methodContent').innerHTML=`<div class="method-grid">${a.methodCards.map(([name,html])=>`<div class="method-tile"><h3>${name}</h3><p>${html}</p></div>`).join('')}<div class="method-tile"><h3>${a.methodLinks[0]}</h3><p><a href="docs/methodology.md" target="_blank" rel="noopener">${a.methodLinks[0]} ↗</a></p><p><a href="docs/assessment_specification.md" target="_blank" rel="noopener">${a.methodLinks[1]} ↗</a></p><p><a href="docs/evidence_to_feature_map.md" target="_blank" rel="noopener">${a.evidenceMap} ↗</a></p><p><a href="docs/product_requirements.md" target="_blank" rel="noopener">${a.productBrief} ↗</a></p><p><a href="data/reporting_worklog.csv" target="_blank" rel="noopener">${a.methodLinks[2]} ↗</a></p></div><div class="method-tile"><h3>${a.methodLinks[3]}</h3><p>${a.copyNotNeeded}</p><p>model.js · data/*.csv · docs/*.md · tests/model.test.cjs</p></div></div>`;}
 function download(filename,obj){const json=JSON.stringify(obj,null,2),blob=new Blob([json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('langEn').addEventListener('click',()=>langChange('en'));
 $('langAr').addEventListener('click',()=>langChange('ar'));
@@ -224,6 +239,6 @@ $('heroAssessment').addEventListener('click',()=>switchTab('assessment'));
 $('heroCase').addEventListener('click',()=>switchTab('case'));
 $('caseNext').addEventListener('click',caseNext);$('caseBack').addEventListener('click',caseBack);
 $('assessmentCalculate').addEventListener('click',calculateAssessment);
-$('assessmentReset').addEventListener('click',()=>{state.assessment={};state.assessmentShown=false;$('assessmentResult').classList.add('hidden');drawAssessment();});
+$('assessmentReset').addEventListener('click',()=>{state.assessment={};state.assessmentShown=false;state.workflow='';state.intervention='';$('assessmentResult').classList.add('hidden');drawAssessment();});
 langChange('en');switchTab('case',false);
 })();
