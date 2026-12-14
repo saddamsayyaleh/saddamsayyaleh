@@ -6,7 +6,7 @@
 
 **Strategic Partnerships, Social Innovation & International Development**
 
-[**Official website**](https://saddamsayyaleh.pages.dev/) · [**The Impact Connector**](https://saddamsayyaleh.pages.dev/insights/) · [**The Impact Connector AI Lab**](https://saddamsayyaleh.pages.dev/ai-workflow-lab/) · [**العربية**](https://saddamsayyaleh.pages.dev/ar/)
+[**Official website**](https://saddamsayyaleh.com/) · [**The Impact Connector**](https://theimpactconnector.com/en/) · [**The Impact Connector AI Lab**](https://theimpactconnector.com/en/practice/ai-lab/) · [**العربية**](https://saddamsayyaleh.com/ar/)
 
 </div>
 
@@ -24,7 +24,7 @@ Today, I advise UN agencies, development organisations, and social-impact startu
 
 أقدّم اليوم الاستشارات لوكالات الأمم المتحدة ومؤسسات التنمية والشركات الناشئة ذات الأثر الاجتماعي حول الشراكات الاستراتيجية، والجاهزية المؤسسية، وتطبيقات الذكاء الاصطناعي—إلى جانب نشر The Impact Connector ومختبر الذكاء الاصطناعي التابع لها (AI Lab).
 
-[أثر مشترك](https://saddamsayyaleh.pages.dev/ar/insights/) · [مختبر الذكاء الاصطناعي](https://saddamsayyaleh.pages.dev/ar/ai-workflow-lab/)
+[أثر مشترك](https://theimpactconnector.com/ar/) · [مختبر الذكاء الاصطناعي](https://theimpactconnector.com/ar/practice/ai-lab/)
 
 </div>
 
@@ -44,7 +44,7 @@ A bilingual technical demonstration combining an organisational AI readiness sel
 
 The model follows **Assess → Evaluate → Prioritise → Plan**. It helps visitors examine reporting bottlenecks, compare process and AI interventions, consider governance safeguards and explore implementation choices.
 
-**[▶ Launch the interactive lab](https://saddamsayyaleh.github.io/saddamsayyaleh/)** · **[Visit the official AI Workflow Lab](https://saddamsayyaleh.pages.dev/ai-workflow-lab/)**
+**[▶ Launch the interactive lab](https://saddamsayyaleh.github.io/saddamsayyaleh/)** · **[Visit the official AI Workflow Lab](https://theimpactconnector.com/en/practice/ai-lab/)**
 
 | Explore the model | Technical resources |
 | --- | --- |
@@ -65,10 +65,10 @@ The model follows **Assess → Evaluate → Prioritise → Plan**. It helps visi
 
 ## Connect
 
-- **Website:** [Saddam Sayyaleh](https://saddamsayyaleh.pages.dev/)
-- **Publication:** [The Impact Connector](https://saddamsayyaleh.pages.dev/insights/)
+- **Website:** [Saddam Sayyaleh](https://saddamsayyaleh.com/)
+- **Publication:** [The Impact Connector](https://theimpactconnector.com/en/)
 - **LinkedIn:** [Saddam Sayyaleh](https://www.linkedin.com/in/saddamsayyaleh/)
-- **Expertise and advisory focus:** [Areas of expertise](https://saddamsayyaleh.pages.dev/expertise/)
-- **AI Workflow Lab:** [Try the assessment](https://saddamsayyaleh.pages.dev/ai-workflow-lab/)
+- **Expertise and advisory focus:** [Areas of expertise](https://saddamsayyaleh.com/expertise/)
+- **AI Workflow Lab:** [Try the assessment](https://theimpactconnector.com/en/practice/ai-lab/readiness/)
 
 *Good things happen when people connect.*
