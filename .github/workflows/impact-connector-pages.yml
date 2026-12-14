@@ -29,5 +29,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+      - name: Wait for GitHub Pages to register the uploaded site
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
