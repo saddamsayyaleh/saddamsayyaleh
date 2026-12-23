@@ -1,74 +1,19 @@
-<div align="center">
+![HTTP 429 → HTTP 200 — Saddam Sayyaleh](assets/saddam-github-banner.svg)
 
-![The Impact Connector — Saddam Sayyaleh](assets/the-impact-connector-banner.svg)
+# Saddam Sayyaleh
 
-### Social Entrepreneur & Catalyst
+**Social entrepreneur & international development advisor**
 
-**Strategic Partnerships, Social Innovation & International Development**
+I bring 15 years of field experience to building partnerships, designing programmes and architecting practical AI and technology solutions.
 
-[**Official website**](https://saddamsayyaleh.com/) · [**The Impact Connector**](https://theimpactconnector.com/en/) · [**The Impact Connector AI Lab**](https://theimpactconnector.com/en/practice/ai-lab/) · [**العربية**](https://saddamsayyaleh.com/ar/)
+Founder of I Learn, The Impact Connector and #Beyond429.
 
-</div>
+## How I work
 
----
+I start with the human problem, connect the right people and turn evidence into practical decisions. Technology is one way to make those decisions useful at scale.
 
-## About me
+**Try it:** [AI readiness assessment](https://theimpactconnector.com/en/practice/ai-lab/readiness/) · [العربية](https://theimpactconnector.com/ar/practice/ai-lab/readiness/)
 
-I'm Saddam Sayyaleh, a social entrepreneur and catalyst working across strategic partnerships, social innovation and international development.
+**Explore the architecture:** [AI Lab](https://theimpactconnector.com/en/practice/ai-lab/) · [Human Accountable AI](https://github.com/saddamsayyaleh/human-accountable-ai)
 
-Today, I advise UN agencies, development organisations, and social-impact startups on strategic partnerships, organisational readiness, and applied AI—while publishing The Impact Connector and its AI Lab.
-
-<div dir="rtl" lang="ar">
-
-أنا صدام سياله، ريادي اجتماعي ومحفّز للتغيير، أعمل في مجالات الشراكات الاستراتيجية والابتكار الاجتماعي والتنمية الدولية.
-
-أقدّم اليوم الاستشارات لوكالات الأمم المتحدة ومؤسسات التنمية والشركات الناشئة ذات الأثر الاجتماعي حول الشراكات الاستراتيجية، والجاهزية المؤسسية، وتطبيقات الذكاء الاصطناعي—إلى جانب نشر The Impact Connector ومختبر الذكاء الاصطناعي التابع لها (AI Lab).
-
-[أثر مشترك](https://theimpactconnector.com/ar/) · [مختبر الذكاء الاصطناعي](https://theimpactconnector.com/ar/practice/ai-lab/)
-
-</div>
-
-I founded **I Learn** in Jordan in 2012 and subsequently helped establish its formal operating organisation, **NasJo for Training**, in 2018. My later experience includes regional development and partnership leadership at **Anera**, institutional engagement, and independently commissioned research and advisory assignments.
-
-**The Impact Connector** brings these interests together: developing connections that help organisations establish themselves, strengthen their position and turn opportunities into practical action.
-
-## Applied tools and methodologies
-
-This GitHub profile documents selected methods, practical resources and developing experiments. **Responsible AI and digital innovation are emerging areas of exploration**, not claims of a completed AI engineering or transformation consultancy portfolio.
-
-### Featured: AI Readiness & Workflow Lab
-
-**Designed and authored by Saddam Sayyaleh | The Impact Connector**
-
-A bilingual technical demonstration combining an organisational AI readiness self-assessment with *Ali’s Reporting Challenge*, an illustrative nonprofit workflow redesign exercise.
-
-The model follows **Assess → Evaluate → Prioritise → Plan**. It helps visitors examine reporting bottlenecks, compare process and AI interventions, consider governance safeguards and explore implementation choices.
-
-**[▶ Launch the interactive lab](https://saddamsayyaleh.github.io/saddamsayyaleh/)** · **[Visit the official AI Workflow Lab](https://theimpactconnector.com/en/practice/ai-lab/)**
-
-| Explore the model | Technical resources |
-| --- | --- |
-| [Bilingual interactive application](docs/index.html) | [Methodology and limitations](docs/docs/methodology.md) |
-| [Assessment specification and scoring](docs/docs/assessment_specification.md) | [Synthetic case datasets](docs/data/) |
-
-> **Evidence boundary:** Ali and the organisation are illustrative. All case figures are constructed assumptions, not measured client outcomes. The readiness assessment is an indicative learning tool, not an independently validated certification.
-
-## Areas of professional practice
-
-**Strategic partnerships and institutional development** — building and strengthening relationships among organisations, funders and institutions.
-
-**Organisational growth and social innovation** — developing initiatives, institutional positioning and collaborative models that can be sustained.
-
-**Programme strategy, research and stakeholder engagement** — consultation, qualitative analysis, ecosystem research and facilitation.
-
-**Emerging practice: responsible AI and digital tools** — exploring how workflow assessment, better organisational information and appropriate safeguards can support adoption.
-
-## Connect
-
-- **Website:** [Saddam Sayyaleh](https://saddamsayyaleh.com/)
-- **Publication:** [The Impact Connector](https://theimpactconnector.com/en/)
-- **LinkedIn:** [Saddam Sayyaleh](https://www.linkedin.com/in/saddamsayyaleh/)
-- **Expertise and advisory focus:** [Areas of expertise](https://saddamsayyaleh.com/expertise/)
-- **AI Workflow Lab:** [Try the assessment](https://theimpactconnector.com/en/practice/ai-lab/readiness/)
-
-*Good things happen when people connect.*
+[Personal website](https://saddamsayyaleh.com/) · [LinkedIn](https://www.linkedin.com/in/saddamsayyaleh/) · [العربية](https://saddamsayyaleh.com/ar/)
