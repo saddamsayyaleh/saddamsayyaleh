@@ -4,9 +4,19 @@
 
 **Social entrepreneur & international development advisor**
 
-I bring 15 years of international experience spanning applied social innovation, humanitarian emergency response, research and policy. I help leaders and organisations across the Middle East and North Africa and beyond build strategic partnerships, design programmes and develop practical, human-accountable AI and technology solutions.
+I bring 15 years of international experience in social innovation, humanitarian response, research and policy.
 
-<p dir="rtl" lang="ar"><strong>ريادي اجتماعي ومستشار في التنمية الدولية</strong><br>تمتد خبرتي الدولية على مدى خمسة عشر عامًا في مجالات الابتكار الاجتماعي، والاستجابة للطوارئ الإنسانية، والبحث وتطوير السياسات. أعمل مع القيادات والمؤسسات في الشرق الأوسط وشمال أفريقيا وخارجها على بناء الشراكات الاستراتيجية، وتصميم البرامج، وتطوير حلول تكنولوجية عملية وتطبيقات للذكاء الاصطناعي تُبقي المسؤولية بيد الإنسان.</p>
+I work with leaders and organisations across the Middle East and North Africa and beyond to build strategic partnerships, design programmes and make better use of evidence in their decisions.
+
+My work on responsible AI and digital inclusion grows out of that experience. I explore how technology can support humanitarian and development teams, where human judgement remains essential and how organisations can remain accountable to the people they serve.
+
+<p dir="rtl" lang="ar"><strong>ريادي اجتماعي ومستشار في التنمية الدولية</strong></p>
+
+<p dir="rtl" lang="ar">تمتدّ خبرتي الدولية على مدى خمسة عشر عاماً في مجالات الابتكار الاجتماعي، والاستجابة الإنسانية، والبحث وتطوير السياسات.</p>
+
+<p dir="rtl" lang="ar">أعمل مع القيادات والمؤسسات في الشرق الأوسط وشمال أفريقيا وخارجها على بناء الشراكات الاستراتيجية، وتصميم البرامج، والاستفادة من الأدلة في اتخاذ القرارات.</p>
+
+<p dir="rtl" lang="ar">ومن هذه التجربة جاء اهتمامي بالذكاء الاصطناعي المسؤول والشمول الرقمي. أبحث في كيفية توظيف التكنولوجيا لدعم فرق العمل الإنساني والتنموي، وأين يظلّ التقدير البشري ضرورياً، وكيف تحافظ المؤسسات على مسؤوليتها تجاه الأشخاص الذين تعمل معهم.</p>
 
 Founder of I Learn, The Impact Connector and #Beyond429.
 
